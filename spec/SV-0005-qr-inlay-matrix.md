@@ -1,10 +1,10 @@
-# SV-0005 — QR-Inlay Visual Matrix (Draft)
+# SV-0005 — QR-Inlay Visual Matrix
 
 | Field | Value |
 |---|---|
 | Number | SV-0005 |
 | Title | QR-Inlay Visual Matrix |
-| Status | Draft |
+| Status | **Stable** — Python codec (`poc/svcode/inlay.py`, 21/21 pytest) and browser JS decoder (`docs/js/decoder.js`, 21/21 fixture harness) are bit-exact on the published fixtures; production `svcode.org/I/` inline demo decodes + verifies signature on load; 12-frame phone-sim gauntlet (rotation ±14°, blur, noise ±25, 250px floor, corner glare + 45% blue-cut, night-light shift) solves with zero bit errors |
 | Depends | SV-0001 (visual matrix), BMP-0000 (envelope) |
 | Reference implementation | `poc/svcode/inlay.py` + `poc/tests/test_inlay.py` |
 
