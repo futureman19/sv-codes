@@ -231,6 +231,7 @@ Target: SVC1 · Action: VENDOR_MSG
 This text is wrapped in a signed BMP envelope, framed with CRC32, and fountain-streamed as SV Code frames — the exact wire format in spec SV-0001.</textarea>
         <div class="demo-controls">
           <button class="btn primary" id="encodeBtn">Encode &amp; broadcast</button>
+          <label class="hint" style="cursor:pointer;user-select:none"><input type="checkbox" id="monoChk"> mono print profile (SV-0006)</label>
           <span class="hint">≤ 227 bytes → static print mode · larger → animated fountain stream @ 12 fps</span>
         </div>
         <div class="stats" id="statsBox">
@@ -405,6 +406,7 @@ document.addEventListener("click", async (e) => {
 <script>
 "use strict";
 const heroTx = SVEnc.makeBroadcaster(document.getElementById("heroCanvas"), () => {});
+const demoOpts = { mono: false };
 const demoTx = SVEnc.makeBroadcaster(document.getElementById("demoCanvas"), st => {
   document.getElementById("stEnv").textContent = st.env + " B";
   document.getElementById("stStream").textContent = st.stream + " B";
@@ -412,8 +414,12 @@ const demoTx = SVEnc.makeBroadcaster(document.getElementById("demoCanvas"), st =
   document.getElementById("stCrc").textContent = st.crc;
   document.getElementById("stMode").textContent = st.mode;
   document.getElementById("stFrames").textContent = st.frames.toLocaleString();
-});
+}, demoOpts);
 document.getElementById("encodeBtn").addEventListener("click", () => {
+  demoTx.start(SVEnc.signEnvelope(document.getElementById("msgInput").value));
+});
+document.getElementById("monoChk").addEventListener("change", e => {
+  demoOpts.mono = e.target.checked;
   demoTx.start(SVEnc.signEnvelope(document.getElementById("msgInput").value));
 });
 heroTx.start(SVEnc.signEnvelope("HELLO, MACHINE. — SV-0001 live stream"));

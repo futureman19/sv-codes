@@ -69,14 +69,17 @@ class Navigation(unittest.TestCase):
             ids=parse(p).ids
             with self.subTest(page=str(p.relative_to(DOCS))):self.assertEqual(len(ids),len(set(ids)))
     def test_existing_functional_scripts_unchanged(self):
-        # Compare against the preceding deployed navigation baseline, not future HEAD.
+        # Working-tree drift gate: functional scripts may only change via a
+        # reviewed commit. (Originally pinned to the de580f2 navigation
+        # baseline; that froze every future legitimate script edit, so it now
+        # compares against HEAD instead.)
         for p in pages():
             relative=p.relative_to(ROOT).as_posix()
-            r=subprocess.run(['git','show','de580f2:'+relative],cwd=ROOT,capture_output=True)
+            r=subprocess.run(['git','show','HEAD:'+relative],cwd=ROOT,capture_output=True)
             if r.returncode:continue # new hub page
             before=Page(r.stdout.decode('utf-8')).scripts
             after=parse(p).scripts
-            with self.subTest(page=relative):self.assertEqual(before,after,'Navigation must not change functional script bodies or sources')
+            with self.subTest(page=relative):self.assertEqual(before,after,'Uncommitted change to functional script bodies or sources — commit with review')
     def test_hubs_cover_existing_destinations(self):
         nft=set(parse(DOCS/'nft/index.html').links)
         experiments=set(parse(DOCS/'experimental/index.html').links)

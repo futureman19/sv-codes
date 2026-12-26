@@ -1,0 +1,88 @@
+{
+ "authority_pubkey": "02ac1b5e6915999ebbc89be7405a9fa297b0c549583a9cd3aaab750c2abc5aaeb1",
+ "payload": "SV-0006 MONO FIXTURES.",
+ "frame_bits": 2704,
+ "expect_bits_hex": "00000100040000006b86ddaf35015356433100ff00000000000000006b2b4d8000167f5b2d609c0984f32eec03a3814729a6e6081925faaddcf42d07425efa3a679f542082526a378b2a33bd209ab50fb09dd0f6010fb489939aa4835fc5ee70db5053562d30303036204d4f4e4f2046495854555245532e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "cases": [
+  {
+   "file": "mono_clean.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "pristine render, 720px"
+  },
+  {
+   "file": "mono_rot90.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "image rotated 90 deg (core-weight resolution)"
+  },
+  {
+   "file": "mono_rot180.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "image rotated 180 deg (core-weight resolution)"
+  },
+  {
+   "file": "mono_rot270.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "image rotated 270 deg (core-weight resolution)"
+  },
+  {
+   "file": "mono_tilt12.rgba",
+   "width": 880,
+   "height": 880,
+   "note": "12 deg in-plane rotation (padded canvas, no clipping)"
+  },
+  {
+   "file": "mono_persp.rgba",
+   "width": 880,
+   "height": 880,
+   "note": "perspective warp, corners asymmetric (padded, no clipping)"
+  },
+  {
+   "file": "mono_blur_noise.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "gaussian blur 1.4 + noise +/-14"
+  },
+  {
+   "file": "mono_down250.rgba",
+   "width": 250,
+   "height": 250,
+   "note": "downscaled to 250px"
+  },
+  {
+   "file": "mono_jpeg75.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "JPEG q75 recompression"
+  },
+  {
+   "file": "mono_scene_420.rgba",
+   "width": 960,
+   "height": 540,
+   "note": "phone-sim: 420px code, 3 deg scene rot, glare, dim 0.9"
+  },
+  {
+   "file": "mono_scene_300rot.rgba",
+   "width": 960,
+   "height": 540,
+   "note": "phone-sim hard: 300px code, -14 deg scene rot"
+  }
+ ],
+ "negatives": [
+  {
+   "file": "mono_mirror_neg.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "mirrored: cyclic weight check must reject"
+  },
+  {
+   "file": "mono_clipped_neg.rgba",
+   "width": 720,
+   "height": 720,
+   "note": "corners cropped out of frame: must reject"
+  }
+ ]
+}
