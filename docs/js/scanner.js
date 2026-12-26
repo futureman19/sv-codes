@@ -101,7 +101,10 @@ function boot(){
           }
         } else {
           anchorMisses++;
-          if (anchorMisses > 12){          // ~1.2s of misses: genuinely lost
+          if (anchorMisses > 50){          // ~5s: give the operator something to act on
+            votes.length = 0;
+            statusEl.textContent = "can't see all 4 colored corners — fit the WHOLE code in frame (about ⅓ of screen width), hold steady; very far also fails. Or use Decode a screenshot.";
+          } else if (anchorMisses > 12){   // ~1.2s of misses: genuinely lost
             votes.length = 0;
             statusEl.textContent = "searching for grid…";
           } else if (!solved){
