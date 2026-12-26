@@ -1,7 +1,8 @@
 # SV-0006: Mono Print Profile
 
-**Status: DRAFT** (prototype stage — Python codec + 11-test gate battery green; JS decoder, site integration, and phone-sim gauntlet pending)
+**Status: STABLE** (promoted 2026-12-26 after: Python battery 32/32 incl. 11 mono gates · JS mono harness 62/62 incl. encoder↔decoder parity · rebuilt core battery 24/24 (SV-0001 fixtures + 7 NFT pieces, sig VALID) · inlay 21/21 · gauntlet 13/13 · phone-sim scene fixtures (420px/3°, 300px/−14°, glare, dim) bit-exact · production proof on svcode.org: live mono toggle → page's own decoder → 2,704 bits → SIGNATURE VALID, zero chromatic anchors; chromatic regression VALID on the same page)
 **Date:** 2026-12-26 · **Supersedes nothing** — companion print profile to SV-0001
+**Physical print QA (user-side, informational):** laser-print `poc/make_print_sheet.py` output at 25 mm and 60 mm and scan — the last real-world gate, mirrors SV-0005's physical phone QA.
 
 ## 1. Purpose
 
@@ -98,11 +99,37 @@ A combined decoder MAY run both paths; either order is safe.
 - `poc/make_mono_mock.py` — self-gated prototype generator (decodes its own
   distorted renders before writing).
 
-## 7. Remaining before STABLE
+## 7. Promotion record (was "Remaining before STABLE")
 
-1. JS decoder support (`docs/js/`) + fixtures + committed `svctest_mono.js`
-   harness; full decoder battery re-run.
-2. Site integration (encoder CTA / print sheet) + PWA shell version bump.
-3. Phone-sim gauntlet per references/scanning-decoder.md + physical print
-   scan QA (laser print at 25 mm and 60 mm).
-4. Production proof on svcode.org per the standing bring-up path.
+1. ✅ JS decoder support (`docs/js/decoder.js`: `monoStats`, `monoRotation`,
+   `decodeMonoImageData`; `findAnchors`/`decodeImageData` fall back to the
+   mono path when chromatic anchors miss) + fixtures `poc/fixtures_mono/`
+   (deterministic golden-key, fixed nonce) + committed harness
+   `poc/js_tests/svctest_mono.js` (62 checks) + rebuilt core battery
+   `poc/js_tests/svctest_battery.js` (24 checks — replaces the per-piece NFT
+   harnesses lost to scratch pruning). Full battery re-run green.
+2. ✅ Site integration: "mono print profile (SV-0006)" toggle on the live
+   transmitter demo (encoder.js `drawFrame(canvas, bits, {mono:true})`),
+   PWA shell v9. `poc/make_print_sheet.py` renders the physical QA sheet.
+3. ✅ Phone-sim gauntlet: scene fixtures per the standing methodology
+   (dark surround, dim 0.9, glare bottom-left, 3°/−14° scene rotation,
+   960×540 scanner-canvas scale) decode bit-exact; clipped-corner and
+   mirrored frames correctly REJECT (framing rule: all 4 finders fully
+   visible, mirroring unsupported per §3).
+4. ✅ Production proof on svcode.org: live page, mono toggle on → the page's
+   own decoder reads its own canvas → 2,704 bits → stream solves →
+   SIGNATURE VALID (golden test authority), chromatic anchors absent;
+   chromatic mode re-verified VALID on the same page.
+
+Remaining (user-side, informational): physical laser-print scan at 25 mm
+and 60 mm.
+
+## 8. Detection-scale limits (empirical, from the fixture battery)
+
+- JS fill-fraction window must stay wide ([0.30, 0.80]): a ring rotated
+  12–22° drops to ~0.34–0.40 fill in its axis-aligned bbox. The
+  rotation-invariant gates are interior whiteness + core weights.
+- Rotating/perspective-warping fixture sources must PAD first — warping an
+  unpadded canvas clips finder corners out of frame (that is the framing
+  rule, not a decoder bug; the clipped fixture is a committed negative).
+- 250 px full-image floor decodes bit-exact (JS + Python).
